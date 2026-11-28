@@ -1,4 +1,5 @@
-package Personnages;
+
+package Modele.Personnages;
 
 import java.util.Scanner;
 

@@ -1,4 +1,4 @@
-package Position;
+package Modele.Position;
 
 import java.util.Objects;
 /**

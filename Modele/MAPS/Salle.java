@@ -1,4 +1,4 @@
-package MAPS;
+package Modele.MAPS;
 import java.util.ArrayList;
 import java.util.List;
 import SAC.*;

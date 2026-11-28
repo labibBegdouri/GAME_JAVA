@@ -1,4 +1,4 @@
-package Personnages;
+package Modele.Personnages;
 
 import java.util.ArrayList;
 import java.util.List;

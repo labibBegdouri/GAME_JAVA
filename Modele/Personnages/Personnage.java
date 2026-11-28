@@ -1,4 +1,4 @@
-package Personnages;
+package Modele.Personnages;
 
 import SAC.*;
 import Position.Position;

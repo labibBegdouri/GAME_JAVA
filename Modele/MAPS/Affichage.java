@@ -1,4 +1,7 @@
-package MAPS;
+
+
+package Modele.MAPS;
+
 
 import java.util.List;
 

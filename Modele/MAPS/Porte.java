@@ -1,4 +1,5 @@
-package MAPS;
+package Modele.MAPS;
+
 
 import Position.Position;
 

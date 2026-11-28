@@ -1,4 +1,4 @@
-package MAPS;
+package Modele.MAPS;
 import java.util.HashMap;
 import java.util.Map;
 

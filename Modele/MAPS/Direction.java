@@ -1,4 +1,6 @@
-package MAPS;
+
+package Modele.MAPS;
+
 /**
  * Directions possibles pour se déplacer dans une salle.
  */
