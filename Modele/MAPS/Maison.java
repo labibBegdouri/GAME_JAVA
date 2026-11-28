@@ -9,17 +9,36 @@ import Position.Position;
 
 
 public class Maison {
+
     private Map<String,Salle> salles;
     private String salleReveil;
     private Position posReveil;
     private String salleTresor;
     private Position posTresor;
+    private String difficulty;
+    private String conseil;
 
     /**
      * Crée un objet Maison avec les paramètres fournis.
      */
     public Maison(){
         this.salles = new HashMap<String,Salle>();
+    }
+
+    public void setDifficulty(String difficulty){
+        this.difficulty = difficulty;
+    }
+
+    public String getDifficulty(){
+        return difficulty;
+    }
+
+    public void setConseil(String conseil){
+        this.conseil = conseil;
+    }
+
+    public String getconseil(){
+        return conseil;
     }
 
     /**

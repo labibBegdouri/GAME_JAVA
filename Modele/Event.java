@@ -1,0 +1,16 @@
+public enum Event {
+    sortieOuverte,
+    porteFermee,
+    porteOuverte,
+    mur,
+    tresorTrouve,
+    objetAjoute,
+    sacPlein,
+    caseVide,
+    sacVide,
+    saisiInvalide,
+    seuleArme,
+    objetDepose,
+    pasFood,
+    foodConsomme,
+} 

@@ -7,6 +7,7 @@
 # Format Cle     : CLE:<Nom>:<Taille>:<CleId>:<x>:<y>
 # Format Tresor  : TRESOR:<x>:<y>
 
+[Maison Facile sélectionnée];(Conseil : PV Héros: 40 | PV Monstres: 20 | Sac: 4)
 Salle:Depart:5:6:0:0
 PORTE:O:0:ChambreTresor:7:3
 REVEIL:2:3

@@ -28,7 +28,7 @@ public class LecteurMaison{
         Maison maison = new Maison();
     
         List<String[]> memoirePortes = new ArrayList<String[]>(); //memoriser toutes les portes.
-
+        boolean first = true;
         try (BufferedReader br = new BufferedReader(new FileReader(chemin))){
             String ligne;
             String salleName = "";
@@ -39,6 +39,13 @@ public class LecteurMaison{
                     continue;
                 }
                 
+            
+                if (first){
+                    String[] ligneSplit = ligne.split(";");
+                    maison.setDifficulty(ligneSplit[0]);
+                    maison.setConseil(ligneSplit[1]);
+                    first = false;
+                }
                 String[] ligneSplit = ligne.split(":");
                 String objetType = ligneSplit[0];
                 if (objetType.equals("Salle")){
