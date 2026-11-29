@@ -1,9 +1,9 @@
-package MAPS;
+package model.maps;
 import java.util.ArrayList;
 import java.util.List;
-import SAC.*;
-import Personnages.*;
-import Position.Position;
+import model.sac.*;
+import model.personnages.*;
+import model.position.Position;
 /**
  * Salle contenant des objets, des personnages et des portes.
  */

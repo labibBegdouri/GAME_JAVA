@@ -1,4 +1,4 @@
-package MAPS;
+package model.maps;
 
 import java.util.ArrayList;
 
@@ -10,8 +10,8 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 
-import SAC.*;
-import Personnages.*;
+import model.sac.*;
+import model.personnages.*;
 /**
  * Lit un fichier de carte pour construire une maison, ses salles et leur contenu.
  */
@@ -27,7 +27,7 @@ public class LecteurMaison{
         Maison maison = new Maison();
     
         List<String[]> memoirePortes = new ArrayList<String[]>(); //memoriser toutes les portes.
-        boolean first = true;
+
         try (BufferedReader br = new BufferedReader(new FileReader(chemin))){
             String ligne;
             String salleName = "";
@@ -38,13 +38,6 @@ public class LecteurMaison{
                     continue;
                 }
                 
-            
-                if (first){
-                    String[] ligneSplit = ligne.split(";");
-                    maison.setDifficulty(ligneSplit[0]);
-                    maison.setConseil(ligneSplit[1]);
-                    first = false;
-                }
                 String[] ligneSplit = ligne.split(":");
                 String objetType = ligneSplit[0];
                 if (objetType.equals("Salle")){
@@ -59,14 +52,19 @@ public class LecteurMaison{
                     salleCourante.setL(l);
                     maison.ajouterSalle(salleCourante);
                 }else if (objetType.equals("PORTE")) {
+                    if (salleCourante == null) {
+                        throw new IllegalArgumentException("Porte declaree avant toute Salle : " + ligne);
+                    }
                     memoirePortes.add(new String[]{salleName,ligne});
                 }else{
+                    if (salleCourante == null) {
+                        throw new IllegalArgumentException("Element declare avant toute Salle : " + ligne);
+                    }
                     traiterContenuCase(ligne, salleCourante, maison);
                 }
             }
         } catch (IOException e) {
-            System.err.println("Impossible de charger la carte : " + chemin);
-            throw new RuntimeException("Erreur de chargement du fichier de carte", e);
+            throw new RuntimeException("Impossible de charger la carte : " + chemin, e);
         }
 
         // Connecter les portes
