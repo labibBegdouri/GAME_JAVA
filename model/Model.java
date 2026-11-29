@@ -40,6 +40,23 @@ public class Model {
         MUR
     }
 
+    public static class ResultatDeplacement {
+        private StatutDeplacement statut;
+        private String detail;
+
+        public ResultatDeplacement(StatutDeplacement statut, String detail) {
+            this.statut = statut;
+            this.detail = detail;
+        }
+
+        public StatutDeplacement statut() {
+            return statut;
+        }
+
+        public String detail() {
+            return detail;
+        }
+    }
 
     public enum StatutRamassage {
         SUCCES,
@@ -55,6 +72,23 @@ public class Model {
         DERNIERE_ARME
     }
 
+    public static class ResultatDepot {
+        private StatutDepot statut;
+        private String nomObjet;
+
+        public ResultatDepot(StatutDepot statut, String nomObjet) {
+            this.statut = statut;
+            this.nomObjet = nomObjet;
+        }
+
+        public StatutDepot statut() {
+            return statut;
+        }
+
+        public String nomObjet() {
+            return nomObjet;
+        }
+    }
 
     public enum StatutConsommation {
         SUCCES,
@@ -63,6 +97,29 @@ public class Model {
         PAS_COMESTIBLE
     }
 
+    public static class ResultatConsommation {
+        private StatutConsommation statut;
+        private String nomAliment;
+        private int pvRestants;
+
+        public ResultatConsommation(StatutConsommation statut, String nomAliment, int pvRestants) {
+            this.statut = statut;
+            this.nomAliment = nomAliment;
+            this.pvRestants = pvRestants;
+        }
+
+        public StatutConsommation statut() {
+            return statut;
+        }
+
+        public String nomAliment() {
+            return nomAliment;
+        }
+
+        public int pvRestants() {
+            return pvRestants;
+        }
+    }
 
     public enum TypeCaseRadar {
         LIBRE,
@@ -72,15 +129,53 @@ public class Model {
         MUR
     }
 
-    public record CaseRadar(TypeCaseRadar type, List<String> noms) {}
+    public static class CaseRadar {
+        private TypeCaseRadar type;
+        private List<String> noms;
 
-    public record PreparationCombat(Monstre monstre, CombatModel combatModel, List<String> nomsTraitres) {}
+        public CaseRadar(TypeCaseRadar type, List<String> noms) {
+            this.type = type;
+            this.noms = noms;
+        }
 
-    // ── État du jeu ──────────────────────────────────────────────────────────
+        public TypeCaseRadar type() {
+            return type;
+        }
 
-    private final Heros  heros;
-    private final Maison maison;
-    private       Salle  salleCourante;
+        public List<String> noms() {
+            return noms;
+        }
+    }
+
+    public static class PreparationCombat {
+        private Monstre monstre;
+        private CombatModel combatModel;
+        private List<String> nomsTraitres;
+
+        public PreparationCombat(Monstre monstre, CombatModel combatModel, List<String> nomsTraitres) {
+            this.monstre = monstre;
+            this.combatModel = combatModel;
+            this.nomsTraitres = nomsTraitres;
+        }
+
+        public Monstre monstre() {
+            return monstre;
+        }
+
+        public CombatModel combatModel() {
+            return combatModel;
+        }
+
+        public List<String> nomsTraitres() {
+            return nomsTraitres;
+        }
+    }
+
+     ── État du jeu ──────────────────────────────────────────────────────────
+
+    private Heros  heros;
+    private Maison maison;
+    private Salle  salleCourante;
 
     /**
      * Crée le modèle principal à partir du héros configuré et de la maison chargée.
@@ -94,7 +189,6 @@ public class Model {
         this.salleCourante = maison.getSalleReveil();
     }
 
-    // ── Accesseurs d'état ────────────────────────────────────────────────────
 
     public Heros getHeros() {
         return heros;
@@ -138,7 +232,6 @@ public class Model {
         return sousPieds;
     }
 
-    // ── Rencontres sur la case ───────────────────────────────────────────────
 
     /**
      * Recrute tous les alliés non encore intégrés présents sur la position du héros.
@@ -203,7 +296,6 @@ public class Model {
         }
     }
 
-    // ── Actions métier ───────────────────────────────────────────────────────
 
     public StatutRamassage ramasserObjet() {
         Item obj = null;
@@ -330,7 +422,6 @@ public class Model {
         return new ResultatDeplacement(StatutDeplacement.MUR, null);
     }
 
-    // ── Radar ────────────────────────────────────────────────────────────────
 
     public Map<Direction, CaseRadar> analyserRadar() {
         int px = heros.getPosition().getX();
