@@ -171,7 +171,6 @@ public class Model {
         }
     }
 
-     ── État du jeu ──────────────────────────────────────────────────────────
 
     private Heros  heros;
     private Maison maison;
