@@ -1,5 +1,5 @@
-package Personnages;
-import SAC.*;
+package model.personnages;
+import model.sac.*;
 /**
  * Monstre équipé d’une arme et utilisant les points de vie communs définis pour les monstres.
  */

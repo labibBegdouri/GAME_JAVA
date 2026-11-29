@@ -1,5 +1,5 @@
-package Personnages;
-import SAC.*;
+package model.personnages;
+import model.sac.*;
 /**
  * Allié du héros, doté de points de vie, d’une arme et d’un éventuel comportement traître.
  */

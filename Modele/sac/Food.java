@@ -1,4 +1,4 @@
-package SAC;
+package model.sac;
 /**
  * Objet consommable qui apporte un bonus de points de vie.
  */

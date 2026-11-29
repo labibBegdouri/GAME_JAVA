@@ -1,7 +1,7 @@
-package Personnages;
+package model.personnages;
 
-import SAC.*;
-import Position.Position;
+import model.sac.*;
+import model.position.Position;
 /**
  * Base commune aux personnages, qui définit leur identité, leurs points de vie et leur position.
  */

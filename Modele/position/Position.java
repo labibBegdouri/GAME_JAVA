@@ -1,4 +1,4 @@
-package Position;
+package model.position;
 
 import java.util.Objects;
 /**
@@ -54,6 +54,11 @@ public class Position {
                     //this.z == o.getZ();
         }
         return false;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(this.x, this.y);
     }
     /**
      * Retourne une représentation textuelle de cet objet.
