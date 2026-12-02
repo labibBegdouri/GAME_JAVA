@@ -1,10 +1,10 @@
-package Personnages;
+package model.personnages;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import MAPS.*;
-import SAC.*;
+import model.maps.*;
+import model.sac.*;
 /**
  * Héros du jeu, avec son sac et les alliés qui l’accompagnent.
  */

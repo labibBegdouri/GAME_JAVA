@@ -1,4 +1,4 @@
-package SAC;
+package model.sac;
 /**
  * Objet représentant une clé associée à l’identifiant d’une serrure.
  */

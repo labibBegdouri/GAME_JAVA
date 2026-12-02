@@ -1,4 +1,4 @@
-package SAC;
+package model.sac;
 /**
  * Objet spécial nécessaire pour ouvrir la porte scellée de la carte.
  */

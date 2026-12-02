@@ -1,4 +1,4 @@
-package SAC;
+package model.sac;
 /**
  * Objet représentant une arme et sa valeur de dégâts.
  */

@@ -1,6 +1,6 @@
-package MAPS;
+package model.maps;
 
-import Position.Position;
+import model.position.Position;
 
 /**
  * Porte reliant deux salles, éventuellement verrouillée par une clé ou le trésor.

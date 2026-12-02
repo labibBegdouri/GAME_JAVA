@@ -1,8 +1,8 @@
-package MAPS;
+package model.maps;
 import java.util.HashMap;
 import java.util.Map;
 
-import Position.Position;
+import model.position.Position;
 /**
  * Contient les salles de la maison ainsi que les emplacements du réveil et du trésor.
  */

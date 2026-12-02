@@ -1,8 +1,8 @@
-package SAC;
+package model.sac;
 
 import java.util.Objects;
 
-import Position.Position;
+import model.position.Position;
 /**
  * Classe de base des objets du jeu, avec un nom, une taille et une position.
  */
@@ -93,6 +93,11 @@ public class  Item{
         return this.size == other.size &&
                Objects.equals(this.nom, other.nom) &&
                Objects.equals(this.pos, other.pos);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(this.nom, this.size, this.pos);
     }
 
 
