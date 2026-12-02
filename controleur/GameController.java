@@ -1,4 +1,4 @@
-
+package controleur;
 
 import java.util.List;
 import java.util.Scanner;
@@ -33,6 +33,8 @@ public class GameController {
         this.vue   = new VueConsole(model);
     }
 
+    // ── Boucle principale ────────────────────────────────────────────────────
+
     /**
      * Exécute la boucle principale jusqu'à la victoire, la défaite ou la fin du flux d'entrée.
      *
@@ -41,6 +43,7 @@ public class GameController {
     public void jouer(Scanner sc) {
         while (!model.estPartiePerdue()) {
 
+            // Rencontres sur la case du héros
             for (Allie allie : model.recruterAlliesSurCase()) {
                 vue.afficherAllieRejoint(allie.getNom());
             }
@@ -68,13 +71,16 @@ public class GameController {
                 break;
             }
 
+            // Affichage de la vue courante
             vue.afficherEtatSalle();
 
+            // Lecture de l'action utilisateur
             String choix = lireAction(sc);
             if (choix == null) {
                 return;
             }
 
+            // Exécution
             switch (choix) {
                 case "L": vue.afficherSac();                  break;
                 case "K": gererManger(sc);                    break;
@@ -89,6 +95,7 @@ public class GameController {
         }
     }
 
+    // ── Gestion des actions ──────────────────────────────────────────────────
 
     private String lireAction(Scanner sc) {
         while (true) {

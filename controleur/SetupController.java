@@ -26,6 +26,7 @@ public class SetupController {
         this.vue = new VueSetup();
     }
 
+    // ── Lecture saisie ───────────────────────────────────────────────────────
 
     private int demanderEntierPositif(Scanner sc, Runnable prompt) {
         while (true) {
@@ -80,6 +81,7 @@ public class SetupController {
         }
     }
 
+    // ── Point d'entrée ───────────────────────────────────────────────────────
 
     /**
      * Configure la partie et retourne le {@link Model} prêt à jouer,

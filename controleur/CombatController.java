@@ -1,6 +1,3 @@
-public class CombatController {
-    
-}
 package controleur;
 
 import java.util.List;
@@ -32,6 +29,7 @@ public class CombatController {
         this.vue         = new VueCombat();
     }
 
+    // ── Lecture saisie ───────────────────────────────────────────────────────
 
     private int lireEntier(Scanner sc, int min, int max, int defautSiEof) {
         while (true) {
@@ -49,6 +47,7 @@ public class CombatController {
         }
     }
 
+    // ── Point d'entrée ───────────────────────────────────────────────────────
 
     public void combattre(Scanner sc) {
         vue.annoncerCombat();
@@ -77,7 +76,7 @@ public class CombatController {
                         actionFaite = true;
                         break;
 
-                    case 2: // Changer d'arme 
+                    case 2: // Changer d'arme (ne consomme pas le tour)
                         List<Arme> armes = combatModel.getArmesDisponibles();
                         if (armes.isEmpty()) {
                             vue.afficherAucuneArme();

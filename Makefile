@@ -1,8 +1,17 @@
-JAVAC = javac
-JAVA = java
+JAVAC  = javac
+JAVA   = java
 JFLAGS = -encoding UTF-8
-SRC = EntryPoint.java $(wildcard MAPS/*.java) $(wildcard Personnages/*.java) $(wildcard SAC/*.java)  $(wildcard Menu/*.java) $(wildcard Position/*.java)
-BIN = bin
+
+SRC = EntryPoint.java \
+      $(wildcard model/*.java) \
+      $(wildcard model/maps/*.java) \
+      $(wildcard model/personnages/*.java) \
+      $(wildcard model/sac/*.java) \
+      $(wildcard model/position/*.java) \
+      $(wildcard vue/*.java) \
+      $(wildcard controleur/*.java)
+
+BIN  = bin
 MAIN = EntryPoint
 
 all:
@@ -13,6 +22,6 @@ run: all
 	$(JAVA) -cp $(BIN) $(MAIN)
 
 clean:
-	rm -rf $(BIN) *.class MAPS/*.class Personnages/*.class SAC/*.class Menu/*.class Position/*.class
+	rm -rf $(BIN)
 
 .PHONY: all run clean

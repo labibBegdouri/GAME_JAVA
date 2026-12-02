@@ -1,5 +1,3 @@
-[Maison Difficile sélectionnée];(Conseil : PV Héros: 50 | PV Monstres: 25 | Sac: 3)
-
 # Salle de départ
 Salle:Entree:4:4:0:0
 PORTE:O:0:CouloirNord:2:5

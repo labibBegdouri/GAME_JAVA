@@ -1,22 +1,21 @@
-import Menu.MenuConfig;
+import java.util.Scanner;
+
+import controleur.GameController;
+import controleur.SetupController;
+import model.Model;
+
 /**
- * Point d’entrée du jeu : affiche le message d’accueil et démarre le menu.
+ * Point d'entrée — architecture MVC.
  */
-
 public class EntryPoint {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
 
-    /**
-     * Lance le menu principal du jeu.
-     * @param args arguments transmis au programme
-     */
-    public static void main(String[] args){
-        System.out.println("WELCOME TO THE IMAG DUNGEON ");
-        
+        Model model = new SetupController().demarrerPartie(sc);
+        if (model != null) {
+            new GameController(model).jouer(sc);
+        }
 
-        MenuConfig menu = new MenuConfig();
-        menu.bouclePrinc();
+        sc.close();
     }
-
-
-    
 }
