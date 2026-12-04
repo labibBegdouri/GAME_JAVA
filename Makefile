@@ -17,11 +17,15 @@ MAIN = EntryPoint
 all:
 	mkdir -p $(BIN)
 	$(JAVAC) $(JFLAGS) -d $(BIN) $(SRC)
+	cp -r assets $(BIN)/
 
 run: all
 	$(JAVA) -cp $(BIN) $(MAIN)
 
+console: all
+	$(JAVA) -cp $(BIN) $(MAIN) --console
+
 clean:
 	rm -rf $(BIN)
 
-.PHONY: all run clean
+.PHONY: all run console clean
